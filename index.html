@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖爪宠物店</title>
+  <style>
+    :root {
+      --ink: #263238;
+      --muted: #617076;
+      --line: #d9e0df;
+      --paper: #fbfaf6;
+      --mist: #eef8f5;
+      --mint: #c9ece2;
+      --teal: #177d72;
+      --teal-dark: #105f57;
+      --coral: #ef7b68;
+      --sun: #ffd166;
+      --white: #ffffff;
+      --shadow: 0 18px 42px rgba(38, 50, 56, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(239, 123, 104, 0.45);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 246, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 21px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      content: "";
+      background: var(--teal);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--coral);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(239, 123, 104, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(239, 123, 104, 0.28);
+    }
+
+    .button.secondary {
+      background: var(--white);
+      color: var(--teal);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: none;
+    }
+
+    .button.ghost {
+      background: var(--white);
+      color: var(--teal);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(19, 68, 62, 0.86), rgba(19, 68, 62, 0.44) 58%, rgba(251, 250, 246, 0.08)),
+        url("https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=1800&q=80") center/cover;
+    }
+
+    .hero-inner {
+      width: min(1160px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 70px 0 86px;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 22px 0 18px;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: 0 0 30px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .trust-strip {
+      width: min(1160px, calc(100% - 44px));
+      margin: -38px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .trust-item {
+      min-height: 104px;
+      padding: 18px;
+      background: var(--white);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--teal);
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .trust-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 74px 22px;
+    }
+
+    .section-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 450px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .category-grid,
+    .product-grid,
+    .service-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .category-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .category,
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .category:hover,
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .category-image {
+      aspect-ratio: 4 / 3;
+      background: var(--mint);
+    }
+
+    .category-text {
+      padding: 16px;
+    }
+
+    .category h3,
+    .product h3,
+    .service h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .category p,
+    .product p,
+    .service p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mist);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .products {
+      background: var(--mist);
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1;
+      background: var(--mint);
+    }
+
+    .product-body {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .price {
+      color: var(--teal);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--sun);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--teal);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-list li::before {
+      margin-right: 8px;
+      color: var(--coral);
+      content: "✓";
+      font-weight: 800;
+    }
+
+    .visit {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .visit-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .visit-image {
+      min-height: 410px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+    }
+
+    .visit p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .visit-list {
+      display: grid;
+      gap: 12px;
+      margin: 24px 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .visit-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .visit-list li::before {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--sun);
+      content: "✓";
+      font-weight: 800;
+    }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(38, 50, 56, 0.08);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(23, 125, 114, 0.12);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .info-panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff8e4;
+    }
+
+    .info-panel p {
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .notice {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #e8f6ed;
+      color: #25623c;
+      font-weight: 800;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    footer {
+      padding: 30px 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--white);
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .trust-strip,
+      .category-grid,
+      .product-grid,
+      .service-grid,
+      .visit-layout,
+      .form-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+
+      .visit-image {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        min-height: 700px;
+        background-position: 58% center;
+      }
+
+      .hero-inner {
+        padding-top: 54px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .nav {
+        padding-inline: 16px;
+      }
+
+      .nav .button {
+        display: none;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .trust-strip,
+      .category-grid,
+      .product-grid,
+      .service-grid,
+      .visit-layout,
+      .form-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-strip {
+        margin-top: -24px;
+      }
+
+      section {
+        padding: 58px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">爪</span>
+        <span>暖爪宠物店</span>
+      </a>
+      <div class="nav-links">
+        <a href="#pets">宠物</a>
+        <a href="#products">用品</a>
+        <a href="#services">服务</a>
+        <a href="#booking">预约</a>
+      </div>
+      <a class="button" href="#booking">预约到店</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">宠物领养 · 精品用品 · 洗护美容</span>
+        <h1>让每一只小伙伴，都被认真照顾。</h1>
+        <p>暖爪宠物店提供健康宠物、天然粮食、日常用品、专业洗护和新手养宠建议。来店里逛一圈，也许会遇见你的新家人。</p>
+        <div class="hero-actions">
+          <a class="button" href="#pets">查看宠物</a>
+          <a class="button secondary" href="#products">挑选用品</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="店铺特色">
+      <div class="trust-item">
+        <strong>48h</strong>
+        <span>到店宠物基础观察期</span>
+      </div>
+      <div class="trust-item">
+        <strong>1对1</strong>
+        <span>养宠咨询与用品搭配</span>
+      </div>
+      <div class="trust-item">
+        <strong>10:00</strong>
+        <span>每日营业至 21:00</span>
+      </div>
+      <div class="trust-item">
+        <strong>4.9</strong>
+        <span>本地顾客服务评分</span>
+      </div>
+    </div>
+
+    <section id="pets">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>今日可见的小伙伴</h2>
+          <p>每只宠物到店前都会完成基础健康检查，店员会根据你的作息、空间和陪伴时间给出合适建议。</p>
+        </div>
+        <div class="category-grid">
+          <article class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="一只温顺的小狗" />
+            </div>
+            <div class="category-text">
+              <h3>幼犬专区</h3>
+              <p>活泼亲人，适合有稳定陪伴时间的家庭。</p>
+              <div class="pet-meta">
+                <span class="pill">已驱虫</span>
+                <span class="pill">新手友好</span>
+              </div>
+            </div>
+          </article>
+          <article class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=900&q=80" alt="一只猫坐在室内" />
+            </div>
+            <div class="category-text">
+              <h3>猫咪专区</h3>
+              <p>安静独立，也有黏人的甜心类型。</p>
+              <div class="pet-meta">
+                <span class="pill">性格评估</span>
+                <span class="pill">可预约互动</span>
+              </div>
+            </div>
+          </article>
+          <article class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=900&q=80" alt="一只小仓鼠" />
+            </div>
+            <div class="category-text">
+              <h3>小宠专区</h3>
+              <p>仓鼠、兔兔等，适合精致小空间。</p>
+              <div class="pet-meta">
+                <span class="pill">笼具建议</span>
+                <span class="pill">低噪陪伴</span>
+              </div>
+            </div>
+          </article>
+          <article class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80" alt="鱼缸里的观赏鱼" />
+            </div>
+            <div class="category-text">
+              <h3>水族专区</h3>
+              <p>观赏鱼、鱼缸造景和养水指导。</p>
+              <div class="pet-meta">
+                <span class="pill">水质指导</span>
+                <span class="pill">造景搭配</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>热卖宠物用品</h2>
+          <p>从口粮到玩具，优先选择成分清楚、耐用、容易清洁的好物。到店可根据宠物年龄和体型现场搭配。</p>
+        </div>
+        <div class="product-grid">
+          <article class="product">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=80" alt="宠物粮包装和食盆" />
+            </div>
+            <div class="product-body">
+              <div>
+                <h3>低敏鲜肉宠物粮</h3>
+                <p>鸡肉、鱼肉双配方，小颗粒更适合幼宠和挑食宠物。</p>
+              </div>
+              <div class="price-row">
+                <span class="price">¥89</span>
+                <span class="tag">店长推荐</span>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=900&q=80" alt="猫咪玩具" />
+            </div>
+            <div class="product-body">
+              <div>
+                <h3>互动逗趣玩具</h3>
+                <p>耐咬材质，释放精力，也让陪伴更轻松。</p>
+              </div>
+              <div class="price-row">
+                <span class="price">¥29</span>
+                <span class="tag">新品</span>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=900&q=80" alt="宠物洗护用品" />
+            </div>
+            <div class="product-body">
+              <div>
+                <h3>温和洗护套装</h3>
+                <p>低刺激配方，适合日常清洁和毛发护理。</p>
+              </div>
+              <div class="price-row">
+                <span class="price">¥68</span>
+                <span class="tag">热卖</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>到店服务</h2>
+          <p>专业护理师一对一处理，洗护前会确认宠物状态和主人偏好，减少宠物紧张感。</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">浴</div>
+            <h3>基础洗护</h3>
+            <p>洗澡、吹干、梳毛、耳朵清洁，适合日常护理。</p>
+            <ul class="service-list">
+              <li>小型宠约 60 分钟</li>
+              <li>洗前状态确认</li>
+            </ul>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">剪</div>
+            <h3>造型美容</h3>
+            <p>修毛、脚底毛、指甲护理，保持清爽好打理。</p>
+            <ul class="service-list">
+              <li>按体型和毛量报价</li>
+              <li>可保留常用造型偏好</li>
+            </ul>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">问</div>
+            <h3>新手咨询</h3>
+            <p>喂养、用品、环境布置和适应期建议一次讲清。</p>
+            <ul class="service-list">
+              <li>适合首次养宠家庭</li>
+              <li>可带户型照片沟通</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit">
+      <div class="section-inner visit-layout">
+        <div>
+          <h2>欢迎带它来店里试吃、试玩、试香波。</h2>
+          <p>我们在店内设置了安静等候区和短时互动区，方便宠物慢慢熟悉环境。预约后到店可优先安排洗护和咨询。</p>
+          <ul class="visit-list">
+            <li>营业时间：周一至周日 10:00-21:00</li>
+            <li>地址：星河路 88 号暖爪宠物店</li>
+            <li>电话：138-0000-6666</li>
+          </ul>
+          <a class="button" href="#booking">现在预约</a>
+        </div>
+        <div class="visit-image">
+          <img src="https://images.unsplash.com/photo-1601758123927-196e6d4137a3?auto=format&fit=crop&w=1200&q=80" alt="宠物店内的狗狗和主人" />
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="section-inner form-wrap">
+        <div class="info-panel">
+          <h2>预约到店</h2>
+          <p>填写信息后，店员会在当天联系你确认时间。也可以直接电话预约。</p>
+          <p><strong>适合预约：</strong>宠物看选、洗护美容、用品搭配、新手养宠咨询。</p>
+          <p><strong>到店提示：</strong>如需洗护，请提前说明宠物体型、年龄和是否怕水。</p>
+        </div>
+        <form id="bookingForm">
+          <div class="notice" id="bookingNotice" role="status">预约信息已记录，店员会尽快联系你确认时间。</div>
+          <label>
+            姓名
+            <input type="text" name="name" placeholder="请输入你的姓名" required />
+          </label>
+          <label>
+            手机
+            <input type="tel" name="phone" placeholder="请输入联系电话" required />
+          </label>
+          <label>
+            预约项目
+            <select name="service">
+              <option>宠物看选</option>
+              <option>基础洗护</option>
+              <option>造型美容</option>
+              <option>用品咨询</option>
+            </select>
+          </label>
+          <label>
+            留言
+            <textarea name="message" placeholder="例如：想看小型犬，周末下午到店"></textarea>
+          </label>
+          <button class="button" type="submit">提交预约</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 暖爪宠物店</span>
+      <span>健康宠物 · 贴心用品 · 专业洗护</span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#bookingForm");
+    const notice = document.querySelector("#bookingNotice");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      notice.classList.add("show");
+      form.reset();
+      notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
